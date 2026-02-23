@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct MovieDBApp: App {
@@ -13,5 +14,6 @@ struct MovieDBApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Title.self) //Creates a swiftdata container that knows how to store & manage title objects
     }
 }

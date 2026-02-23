@@ -6,10 +6,22 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct DownloadView: View {
+    @Query(sort: \Title.title) var savedTitles: [Title] // Tells swiftdata to fetch all saved titles in alphabetical order and update list when db changes 
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            if savedTitles.isEmpty {
+                Text("No downloads")
+                    .padding()
+                    .font(.title3)
+                    .bold()
+            } else {
+                VerticalListView(titles: savedTitles, canDelete: true)
+            }
+        }
     }
 }
 
